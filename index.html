@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinton Coleman | AI-Assisted Software Engineering Portfolio</title>
+<meta name="description" content="Screen-recorded demos of ethical, verified work with AI tools: security review, accessibility testing, automation and research.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quinton Coleman | AI-Assisted Software Engineering &amp; Cybersecurity">
+<meta property="og:description" content="Navy veteran and M.S. software engineer. Hands-on demos of secure coding, accessibility testing and vulnerability scoring with AI, verified by hand.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quinton Coleman | AI-Assisted Software Engineering &amp; Cybersecurity">
+<meta name="twitter:description" content="Navy veteran and M.S. software engineer. Hands-on demos with AI, verified by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#121a33;--panel2:#18223f;--line:#26325a;--text:#e8ecf7;--muted:#9aa6c7;--accent:#4fd1c5;--accent2:#7c8cff;--warn:#f6c453;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--text)}
+.brand span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{color:var(--muted);font-size:14px;font-weight:500}
+nav ul a:hover{color:var(--text);text-decoration:none}
+@media(max-width:720px){nav ul{display:none}}
+header.hero{padding:88px 0 24px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto auto;width:640px;height:640px;background:radial-gradient(circle,rgba(124,140,255,.25),transparent 60%);pointer-events:none}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);border:1px solid rgba(79,209,197,.4);padding:6px 12px;border-radius:999px;margin-bottom:22px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:820px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:19px;max-width:680px;margin:22px 0 34px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#0b1020;border:none}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px}
+.stat span{color:var(--muted);font-size:13px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,40px);margin:8px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:700px;margin-bottom:36px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font:500 13px Inter,sans-serif;cursor:pointer}
+.filters button.on{color:#0b1020;background:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#1b2650,#0f1630);position:relative;display:grid;place-items:center}
+.thumb .play{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:rgba(79,209,197,.15);border:1px solid var(--accent);display:grid;place-items:center}
+.thumb .play:after{content:"";border-left:16px solid var(--accent);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.thumb .soon{position:absolute;top:12px;right:12px;font:600 11px 'JetBrains Mono',monospace;color:var(--warn);background:rgba(246,196,83,.12);border:1px solid rgba(246,196,83,.4);padding:4px 8px;border-radius:6px}
+.thumb .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:.85}
+.demo-img{width:100%;height:auto;display:block;background:#0d1117}
+.thumb .len{position:absolute;bottom:12px;right:12px;font:600 12px 'JetBrains Mono',monospace;background:rgba(0,0,0,.6);padding:3px 7px;border-radius:6px}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.25}
+.card p{color:var(--muted);font-size:14.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.chip{font:500 12px 'JetBrains Mono',monospace;color:var(--accent2);background:rgba(124,140,255,.1);border:1px solid rgba(124,140,255,.3);padding:3px 8px;border-radius:6px}
+pre.code{background:#070b17;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 'JetBrains Mono',monospace;color:#cfd8f5;margin-top:8px}
+.code .del{color:#ff8b8b}.code .add{color:#7ee2a8}.code .cm{color:#6f7ba3}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.codehead b{font:600 12px 'JetBrains Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.copy{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font:500 12px Inter;cursor:pointer}
+.repo{display:inline-block;margin-top:14px;font-weight:600}
+.term{background:#070b17;border:1px solid var(--line);border-radius:14px;margin-top:40px;max-width:760px;overflow:hidden}
+.term .bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2c375f}
+.term pre{padding:16px 18px;font:14px/1.7 'JetBrains Mono',monospace;color:#cfd8f5;min-height:150px;white-space:pre-wrap}
+.term .ok{color:#7ee2a8}.term .p{color:var(--accent)}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(5,8,18,.85);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:40px 16px}
+.modal.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:900px;width:100%;overflow:hidden}
+.video{aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+.video iframe,.video video{width:100%;height:100%;border:0}
+.sheet .inner{padding:28px}
+.sheet h3{font-family:'Space Grotesk',sans-serif;font-size:26px;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step b{font:600 12px 'JetBrains Mono',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.step p{color:var(--text);font-size:14.5px;margin-top:6px}
+.step.ethics{grid-column:1/-1;border-color:rgba(246,196,83,.4)}
+.step.ethics b{color:var(--warn)}
+.close{float:right;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 12px;cursor:pointer;font:500 14px Inter}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.principles{grid-template-columns:1fr}}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.pr .n{font:600 13px 'JetBrains Mono',monospace;color:var(--accent)}
+.pr h4{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:8px 0}
+.pr p{color:var(--muted);font-size:14.5px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.list{list-style:none;display:grid;gap:10px}
+.list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.list li span{color:var(--muted);font-size:13px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:14px}
+.contact{background:linear-gradient(135deg,rgba(79,209,197,.12),rgba(124,140,255,.12));border:1px solid var(--line);border-radius:24px;padding:44px;text-align:center}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 24px}
+footer{padding:36px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.hire{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hire b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}.hire span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:14px}
+.note{color:var(--muted);font-size:14px;margin:-8px 0 20px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Quinton Coleman<span>.</span>ai</a>
+  <ul><li><a href="#work">Demos</a></li><li><a href="#approach">Approach</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="tag">// hands-on coding with AI, verified by a human</span>
+  <h1>Hands-on code with AI tools. <em>Shown on screen, start to finish.</em></h1>
+  <p class="lede">I'm a U.S. Navy veteran and software engineer (M.S., Software Engineering, UMGC). These screen recordings show how I use AI tools for security review, testing, automation and research, including the parts where I check the output and fix what the AI got wrong.</p>
+  <div class="btns">
+    <a class="btn primary" href="#work">Watch the demos</a>
+    <a class="btn" href="#approach">How I use AI responsibly</a>
+    <a class="btn" href="Quinton_Coleman_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+  </div>
+  <div class="hire"><b>Hire me for</b><span>Cybersecurity analyst</span><span>Software engineer</span><span>AI security &amp; assurance</span><span>Accessibility testing</span><span>Federal roles · Navy veteran</span></div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <div class="eyebrow">Portfolio</div>
+  <h2>Demos</h2>
+  <p class="sub">Each demo is a short screen recording plus a one-page case study: the problem, the tools, my process, the result, and what I verified by hand.</p>
+  <p class="note">New recordings are added every week. Boxes marked "To record" show the plan and the code; the video goes up as soon as it is recorded.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
+  <div class="stats">
+    <div class="stat"><b>M.S.</b><span>Software Engineering, UMGC</span></div>
+    <div class="stat"><b>182</b><span>automated tests in my capstone consent service</span></div>
+    <div class="stat"><b>12</b><span>hands-on coding demos</span></div>
+    <div class="stat"><b>Navy</b><span>veteran, USS Arleigh Burke &amp; USS Bataan</span></div>
+  </div>
+</div></section>
+
+<section id="approach"><div class="wrap">
+  <div class="eyebrow">Approach</div>
+  <h2>How I use AI responsibly</h2>
+  <p class="sub">AI speeds up the work. It does not replace judgment. Every demo follows the same three rules.</p>
+  <div class="principles">
+    <div class="pr reveal"><div class="n">01</div><h4>Verify everything</h4><p>I treat AI output as a first draft. I run the code, check the facts against sources, and show the corrections on screen.</p></div>
+    <div class="pr reveal"><div class="n">02</div><h4>Protect real data</h4><p>Demos use synthetic or public data only. No client records, no personal information and no secrets are pasted into any AI tool.</p></div>
+    <div class="pr reveal"><div class="n">03</div><h4>Be transparent</h4><p>Each case study says which tools were used and which parts were AI-generated, so viewers can judge the work honestly.</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap two">
+  <div>
+    <div class="eyebrow">About</div>
+    <h2>Quinton Coleman</h2>
+    <p class="sub" style="margin-bottom:20px">Software engineer focused on secure, accessible software and applied AI for software assurance. Navy veteran, Veteran Service Officer, and founder of Coleman International Exchange.</p>
+    <p class="sub">In my M.S. capstone I found and fixed a critical access-control defect in a Medicare Blue Button 2.0 / HL7 FHIR / OAuth 2.0 caregiver app, built a consent-sharing service with 182 automated tests, and built a Playwright and axe-core accessibility tool that caught four defects manual testing missed.</p>
+    <div class="eyebrow" style="margin:28px 0 12px">Tools I demo</div>
+    <div class="tools"><span>Claude</span><span>ChatGPT</span><span>GitHub Copilot</span><span>Gemini</span><span>Python</span><span>pytest</span><span>SQL</span><span>pandas</span><span>Playwright</span><span>axe-core</span><span>GitHub Actions</span><span>NIST CVSS 3.1</span><span>Kali Linux</span><span>Figma</span></div>
+    <div class="eyebrow" style="margin:22px 0 12px">Learning next</div>
+    <div class="tools" style="opacity:.75"><span>Nmap</span><span>Wireshark</span><span>Burp Suite</span><span>Splunk</span><span>Semgrep</span><span>Docker</span><span>AWS</span></div>
+  </div>
+  <div>
+    <div class="eyebrow" style="margin-bottom:12px">Education &amp; credentials</div>
+    <ul class="list">
+      <li>M.S., Software Engineering <span>UMGC, 2026</span></li>
+      <li>Bachelor's degree <span>UMGC</span></li>
+      <li>Google Cybersecurity Certificate <span>in progress</span></li>
+      <li>13 Google course certificates <span>Coursera, 2026</span></li>
+    </ul>
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted);font-size:14px;padding:8px 0">See all 13 certificates</summary><ul class="list" style="margin-top:10px"><li><a href="https://www.coursera.org/account/accomplishments/specialization/5Y1D1QGMJG5D" target="_blank" rel="noopener" style="color:inherit"><b>Google AI Essentials Specialization</b></a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/WMAA9J5XLV8V" target="_blank" rel="noopener" style="color:inherit">Foundations of Cybersecurity</a> <span>Verify ↗</span></li><li>Technical Support Fundamentals <span>Google</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/OUJO64OZ3LMP" target="_blank" rel="noopener" style="color:inherit">Foundations of Project Management</a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/T9ZWRAOL8J0U" target="_blank" rel="noopener" style="color:inherit">Project Initiation: Starting a Successful Project</a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/KYQ6M04SAQLL" target="_blank" rel="noopener" style="color:inherit">Foundations of User Experience (UX) Design</a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/4NOO393Y7F8V" target="_blank" rel="noopener" style="color:inherit">Foundations: Data, Data, Everywhere</a> <span>Verify ↗</span></li><li>AI Fundamentals <span>Google</span></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/5Y1D1QGMJG5D" target="_blank" rel="noopener" style="color:inherit">Introduction to AI</a> <span>Verify ↗ (part of AI Essentials)</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/W7JP3NX4AQN2" target="_blank" rel="noopener" style="color:inherit">Use AI Responsibly</a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/3658I18XOOGX" target="_blank" rel="noopener" style="color:inherit">Discover the Art of Prompting</a> <span>Verify ↗</span></li><li><a href="https://www.coursera.org/account/accomplishments/specialization/5Y1D1QGMJG5D" target="_blank" rel="noopener" style="color:inherit">Maximize Productivity With AI Tools</a> <span>Verify ↗ (part of AI Essentials)</span></li><li><a href="https://www.coursera.org/account/accomplishments/verify/L7N4WDER1Y0K" target="_blank" rel="noopener" style="color:inherit">Stay Ahead of the AI Curve</a> <span>Verify ↗</span></li><li>Accelerate Your Job Search with AI <span>Google</span></li></ul></details>
+    <ul class="list" style="margin-top:10px">
+      <li>Veteran Service Officer training <span>NACVSO</span></li>
+      <li>CompTIA Security+ <span>next up</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="contact reveal">
+    <div class="eyebrow" id="contact">Contact</div>
+    <h2>Let's work together</h2>
+    <p>Open to software engineering, cybersecurity and AI roles, federal and private, and to project work through Coleman International Exchange.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:quinton.coleman.tech@gmail.com?subject=Portfolio%20inquiry">quinton.coleman.tech@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/quinton-coleman-swe" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/quintoncolemantech-dev" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://github.com/colemaninternational80-cmyk" target="_blank" rel="noopener">GitHub (UMGC class work)</a>
+      <a class="btn" href="tel:+12028091987">(202) 809-1987</a>
+      <a class="btn" href="Quinton_Coleman_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Quinton Coleman · All demos use synthetic or public data · Built with AI assistance and reviewed by me<br>Accessibility: this site is built for keyboard and screen-reader use. If anything is hard to use, email quinton.coleman.tech@gmail.com and I will fix it.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="video" id="mVideo"></div>
+    <div class="inner">
+      <button class="close" id="mClose" aria-label="Close">Close ✕</button>
+      <div class="eyebrow" id="mCat"></div>
+      <h3 id="mTitle"></h3>
+      <div class="chips" id="mTools"></div>
+      <div class="steps" id="mSteps"></div>
+      <div id="mCode"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT YOUR DEMOS HERE =====
+   video: paste a YouTube link (watch, youtu.be or shorts), a Vimeo link, or a direct .mp4 link.
+   Leave video as "" to show "Recording coming soon". */
+const DEMOS = [
+  {cat:"Security", title:"AI-assisted security code review", len:"0:11", video:"demos/secure-demo.gif", poster:"demos/secure.png",
+   summary:"Using an AI assistant to review an OAuth 2.0 / FHIR app for access-control bugs, then confirming the finding by hand.",
+   tools:["Claude","GitHub Copilot","Python"],
+   problem:"A caregiver health app needed a security review before release. Access-control bugs are easy to miss in manual review.",
+   process:"Fed the AI only the relevant modules with fake data, asked it to trace who can read which records, then wrote a test that reproduced the issue.",
+   result:"Confirmed a critical access-control defect, fixed it, and added automated tests so it cannot come back.",
+   verify:"The AI also flagged two issues that were not real. I show how I ruled them out by running the code.", repo:"https://github.com/quintoncolemantech-dev/secure-code-review-demo",
+   code:`<span class="cm"># before: any signed-in caregiver could read any patient record</span>
+<span class="del">-  record = Record.get(record_id)</span>
+<span class="add">+  record = Record.get(record_id)
++  if not consent.allows(user.id, record.patient_id, scope="read"):
++      raise Forbidden("No active consent for this patient")</span>`},
+  {cat:"Testing", title:"Automated accessibility testing", len:"0:15", video:"demos/a11y-demo.gif", poster:"demos/a11y.png",
+   summary:"Building a Playwright and axe-core checker with AI help that catches accessibility defects manual testing missed.",
+   tools:["Playwright","axe-core","Claude"],
+   problem:"Manual accessibility checks were slow and inconsistent across pages.",
+   process:"Used AI to scaffold the Playwright scripts, then tuned the rules and page flows myself.",
+   result:"The tool found four defects that manual testing had missed.",
+   verify:"Each reported defect was checked with a screen reader and keyboard-only navigation before it was logged.", repo:"https://github.com/quintoncolemantech-dev/accessibility-test-tool",
+   code:`import AxeBuilder from '@axe-core/playwright';
+
+test('dashboard has no serious a11y violations', async ({ page }) => {
+  await page.goto('/dashboard');
+  const results = await new AxeBuilder({ page }).analyze();
+  const serious = results.violations.filter(v => ['serious','critical'].includes(v.impact));
+  expect(serious).toEqual([]);
+});`},
+  {cat:"Security", title:"Log and alert triage with AI", len:"1:30", video:"",
+   summary:"Summarizing a noisy security log into a short incident timeline, with every claim traced back to a log line.",
+   tools:["Claude","Python","Kali Linux"],
+   problem:"Hundreds of log lines, one real incident hidden inside.",
+   process:"Parsed the logs with Python, asked the AI for a timeline with line references, then checked each reference.",
+   result:"A one-page incident summary an analyst can act on in minutes.",
+   verify:"Logs come from my own home lab. No real organization's data is used."},
+  {cat:"Automation", title:"Veteran claims document checklist", len:"2:00", video:"",
+   summary:"An AI-assisted checklist builder that helps a Veteran Service Officer track which evidence a claim still needs.",
+   tools:["Claude","Python"],
+   problem:"Claims stall when evidence is missing, and tracking it by hand is error-prone.",
+   process:"Designed the checklist logic myself and used AI to draft the code and plain-language explanations.",
+   result:"A simple tool that lists missing documents and next steps for each claim type.",
+   verify:"Demo uses a made-up veteran profile. Guidance is checked against official VA sources, and the tool does not give legal advice."},
+  {cat:"Build", title:"Building a business website with AI", len:"1:30", video:"",
+   summary:"Going from a plain-language brief to a fast, accessible, mobile-friendly website, and what I changed by hand.",
+   tools:["Claude","Figma","HTML/CSS/JS"],
+   problem:"A small business needed a professional site quickly and on a small budget.",
+   process:"Wrote the brief, generated a first draft with AI, then rewrote the copy and fixed layout and accessibility issues.",
+   result:"A live single-page site with motion, contact form and reduced-motion support.",
+   verify:"Every claim on the site is checked with the owner. No stock photos of real people are used without permission."},
+  {cat:"Testing", title:"Test-driven bug fix with AI pair programming", len:"2:00", video:"", repo:"",
+   summary:"Writing the failing test first, letting the AI propose a fix, then rejecting the parts that break other tests.",
+   tools:["Python","pytest","GitHub Copilot"],
+   problem:"A date-handling function returned the wrong deadline for some inputs.",
+   process:"Wrote a failing pytest case first, asked the AI for a fix, ran the full test suite, and kept only the change that passed everything.",
+   result:"Bug fixed, with regression tests that prove it stays fixed.",
+   verify:"The AI's first suggestion broke two other tests. The recording shows me catching that and rewriting the fix.",
+   code:`<span class="cm"># test written first (fails before the fix)</span>
+def test_deadline_skips_weekend():
+    assert next_business_day(date(2026, 12, 12)) == date(2026, 12, 14)
+
+<span class="del">-    return d + timedelta(days=1)</span>
+<span class="add">+    d += timedelta(days=1)
++    while d.weekday() >= 5:   # Saturday=5, Sunday=6
++        d += timedelta(days=1)
++    return d</span>`},
+  {cat:"Security", title:"Secure CI/CD pipeline", len:"2:00", video:"", repo:"",
+   summary:"A GitHub Actions pipeline that runs tests, a code scanner and a dependency check on every push, and blocks unsafe code.",
+   tools:["GitHub Actions","Bandit","Python"],
+   problem:"Security problems are cheapest to fix before code is merged, but manual checks get skipped.",
+   process:"Used AI to draft the workflow, then tightened permissions and tuned the scanner rules myself.",
+   result:"Every push is tested and scanned automatically, and a known weakness fails the build until it is fixed.",
+   verify:"The AI's first workflow gave the job broader permissions than it needed. I show how I locked it down.",
+   code:`permissions:
+<span class="del">-  contents: write</span>
+<span class="add">+  contents: read</span>
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install bandit pytest
+      - run: pytest -q
+      - run: bandit -r src -ll   <span class="cm"># fail on medium+ findings</span>`},
+  {cat:"AI Security", title:"Prompt-injection defense for an AI chatbot", len:"2:00", video:"", repo:"",
+   summary:"Attacking my own FAQ chatbot with common prompt-injection tricks, then adding and testing defenses.",
+   tools:["Python","Claude API","pytest"],
+   problem:"Chatbots can be tricked into ignoring their rules or revealing hidden instructions.",
+   process:"Built a small bot over a fake FAQ, wrote attack prompts as test cases, added input checks and output filters, and reran the tests.",
+   result:"A repeatable test suite that shows which attacks the bot now resists.",
+   verify:"Tested only against my own bot. One defense the AI suggested still failed a test, and the video shows my fix."},
+  {cat:"Security", title:"Home-lab vulnerability scan and hardening", len:"2:00", video:"", repo:"",
+   summary:"Scanning a deliberately weak VM in my isolated home lab, explaining the findings, hardening a service and rescanning.",
+   tools:["Kali Linux","Nmap","Claude"],
+   problem:"Practice finding and fixing real weaknesses without touching anyone else's systems.",
+   process:"Ran Nmap against my own VM, used AI to help explain the results, hardened one service, then scanned again.",
+   result:"A before-and-after report showing the exposed service closed.",
+   verify:"Only machines I own, on an isolated network. The AI overstated one finding, and I show how I checked it."},
+  {cat:"Build", title:"REST API with authentication and tests", len:"2:00", video:"", repo:"",
+   summary:"A FastAPI service with login, role-based access and tests that prove users only reach what they should.",
+   tools:["FastAPI","pytest","GitHub Copilot"],
+   problem:"APIs often ship with an endpoint someone forgot to protect.",
+   process:"Let AI scaffold the endpoints, then wrote the authorization tests myself and fixed every failure.",
+   result:"All endpoints protected, with tests for each role.",
+   verify:"The AI left one admin endpoint unprotected. The authorization tests caught it on screen.",
+   code:`def test_regular_user_cannot_delete(client, user_token):
+    r = client.delete("/admin/users/7",
+                      headers={"Authorization": f"Bearer {user_token}"})
+    assert r.status_code == 403`},
+  {cat:"Data", title:"Public data analysis with Python and SQL", len:"2:00", video:"", repo:"",
+   summary:"Cleaning and querying a public government dataset, with every total checked by hand.",
+   tools:["Python","pandas","SQL"],
+   problem:"Raw public data is messy, and one bad query can give a confident but wrong answer.",
+   process:"Loaded and cleaned the data, asked AI for SQL queries, checked totals by hand, and charted two findings.",
+   result:"A short notebook with clear charts and a plain-language summary.",
+   verify:"The AI's first query double-counted rows. The video shows me catching and fixing it."},
+  {cat:"Security", title:"Scoring vulnerabilities with CVSS 3.1", len:"0:13", video:"demos/cvss-demo.gif", poster:"demos/cvss.png", repo:"https://github.com/quintoncolemantech-dev/cvss-vulnerability-scoring",
+   summary:"Scoring real CVEs (Log4Shell, SQL injection, XSS) in the NIST CVSS 3.1 calculator, with AI as a second opinion.",
+   tools:["NIST NVD calculator","Claude","CVSS 3.1"],
+   problem:"Teams need a consistent way to rank which vulnerabilities to fix first. Gut feel is not a severity rating.",
+   process:"Read each vulnerability description, chose all eight base metrics myself and explained why, then asked AI to challenge my choices.",
+   result:"Three scored vectors with a one-line justification per metric: Log4Shell 10.0 Critical, authenticated SQL read 6.5 Medium, reflected XSS 6.1 Medium.",
+   verify:"I checked every score against the official NVD entry and the CVSS 3.1 specification, and corrected one metric where the AI and I disagreed.",
+   code:`<span class="cm"># Log4Shell (CVE-2021-44228) base vector, 10.0 Critical</span>
+<span class="add">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</span>
+<span class="cm"># Authenticated SQL injection that only reads data, 6.5 Medium</span>
+<span class="add">CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</span>
+<span class="cm"># Reflected XSS (victim must click), 6.1 Medium</span>
+<span class="add">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</span>`},
+];
+
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+const cats=["All",...new Set(DEMOS.map(d=>d.cat))];let current="All";
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderFilters(){filters.innerHTML=cats.map(c=>`<button class="${c===current?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');}
+function renderGrid(){grid.innerHTML=DEMOS.map((d,i)=>({d,i})).filter(x=>current==="All"||x.d.cat===current).map(({d,i})=>`
+  <article class="card reveal" tabindex="0" data-i="${i}" aria-label="Open demo: ${esc(d.title)}">
+    <div class="thumb">${d.poster?`<img class="poster" src="${esc(d.poster)}" alt="">`:''}<div class="play"></div>${d.video?'':'<span class="soon">TO RECORD</span>'}<span class="len">${esc(d.len)}</span></div>
+    <div class="body"><span class="eyebrow">${esc(d.cat)}</span><h3>${esc(d.title)}</h3><p>${esc(d.summary)}</p>
+    <div class="chips">${d.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div>
+  </article>`).join('');observe();}
+filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;current=b.dataset.c;renderFilters();renderGrid();});
+function embed(url){
+  if(!url)return '<div>Recording coming soon.<br><small>Check back shortly.</small></div>';
+  let m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+  if(m)return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Demo video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  m=url.match(/vimeo\.com\/(\d+)/);
+  if(m)return `<iframe src="https://player.vimeo.com/video/${m[1]}" title="Demo video" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  if(/\.(gif|png|jpe?g|webp)$/i.test(url))return `<img class="demo-img" src="${esc(url)}" alt="Screen recording of this demo running">`;
+  return `<video controls preload="metadata" src="${esc(url)}"></video>`;
+}
+const modal=document.getElementById('modal');let lastFocus=null;
+function openDemo(i){const d=DEMOS[i];lastFocus=document.activeElement;
+  document.getElementById('mVideo').innerHTML=embed(d.video);
+  document.getElementById('mCat').textContent=d.cat+' · '+d.len;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mTools').innerHTML=d.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('');
+  document.getElementById('mSteps').innerHTML=[['The problem',d.problem],['My process',d.process],['The result',d.result]].map(([h,t])=>`<div class="step"><b>${h}</b><p>${esc(t)}</p></div>`).join('')+`<div class="step ethics"><b>What I verified · Ethics</b><p>${esc(d.verify)}</p></div>`;
+  document.getElementById('mCode').innerHTML=(d.code?`<div class="codehead"><b>Code from the demo</b><button class="copy" id="cp">Copy</button></div><pre class="code" id="cd">${d.code}</pre>`:'')+(d.repo?`<a class="repo" href="${esc(d.repo)}" target="_blank" rel="noopener">View the code on GitHub →</a>`:'');
+  const cp=document.getElementById('cp');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(document.getElementById('cd').innerText);cp.textContent='Copied';}catch(e){cp.textContent='Select and copy';}};
+  modal.classList.add('open');document.body.style.overflow='hidden';document.getElementById('mClose').focus();}
+function closeDemo(){modal.classList.remove('open');document.getElementById('mVideo').innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openDemo(+c.dataset.i);});
+grid.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDemo(+c.dataset.i);}});
+document.getElementById('mClose').addEventListener('click',closeDemo);
+modal.addEventListener('click',e=>{if(e.target===modal)closeDemo();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeDemo();});
+let io;function observe(){const els=document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return;}
+  io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
+  els.forEach(el=>io.observe(el));}
+const lines=[['p','$ pytest -q'],['','...............'],['ok','15 passed in 0.02s'],['p','$ npm run check:after'],['ok','PASS: no serious or critical findings.'],['p','$ git commit -m "fix: enforce consent check on record reads"']];
+(function(){const t=document.getElementById('term');if(!t)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.innerHTML=lines.map(([c,x])=>`<span class="${c}">${esc(x)}</span>`).join('\n');return;}
+ let i=0,j=0,out='';function tick(){if(i>=lines.length){t.innerHTML=out+'<span class="cursor"></span>';return;}
+ const [c,x]=lines[i];j++;t.innerHTML=out+`<span class="${c}">${esc(x.slice(0,j))}</span><span class="cursor"></span>`;
+ if(j>=x.length){out+=`<span class="${c}">${esc(x)}</span>\n`;i++;j=0;setTimeout(tick,c==='p'?500:250);}else setTimeout(tick,c==='p'?45:8);}tick();})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+renderFilters();renderGrid();
+</script>
+</body>
+</html>
