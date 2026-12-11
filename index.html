@@ -293,24 +293,23 @@ def test_deadline_skips_weekend():
 +    while d.weekday() >= 5:   # Saturday=5, Sunday=6
 +        d += timedelta(days=1)
 +    return d</span>`},
-  {cat:"Security", title:"Secure CI/CD pipeline", len:"2:00", video:"", repo:"",
-   summary:"A GitHub Actions pipeline that runs tests, a code scanner and a dependency check on every push, and blocks unsafe code.",
-   tools:["GitHub Actions","Bandit","Python"],
+  {cat:"Security", title:"Secure CI/CD pipeline", len:"0:14", video:"demos/ci-demo.gif", poster:"demos/ci.png", repo:"https://github.com/quintoncolemantech-dev/secure-ci-pipeline",
+   summary:"A GitHub Actions pipeline that runs tests, a code scanner and a dependency check on every push, and fails the build on insecure code.",
+   tools:["GitHub Actions","Bandit","pip-audit","pytest"],
    problem:"Security problems are cheapest to fix before code is merged, but manual checks get skipped.",
-   process:"Used AI to draft the workflow, then tightened permissions and tuned the scanner rules myself.",
-   result:"Every push is tested and scanned automatically, and a known weakness fails the build until it is fixed.",
-   verify:"The AI's first workflow gave the job broader permissions than it needed. I show how I locked it down.",
+   process:"Kept a deliberately insecure copy (MD5 passwords, shell injection, pickle) next to the fixed code, then wired pytest, Bandit and pip-audit into a least-privilege workflow.",
+   result:"The insecure copy fails the scan with 3 medium or high findings. The fixed code passes the scan, 9 tests and the dependency audit on every push.",
+   verify:"Every number in the recording comes from a real run. The workflow can only read the repo, and the one reviewed subprocess call is documented in the README.",
    code:`permissions:
-<span class="del">-  contents: write</span>
-<span class="add">+  contents: read</span>
+  contents: read            <span class="cm"># least privilege</span>
 jobs:
-  scan:
-    runs-on: ubuntu-latest
+  test-and-scan:
     steps:
       - uses: actions/checkout@v4
-      - run: pip install bandit pytest
+        with: { persist-credentials: false }
       - run: pytest -q
-      - run: bandit -r src -ll   <span class="cm"># fail on medium+ findings</span>`},
+      - run: bandit -r src -ll    <span class="cm"># fail on medium+</span>
+      - run: pip-audit -r requirements-dev.txt`},
   {cat:"AI Security", title:"Prompt-injection defense for an AI chatbot", len:"2:00", video:"", repo:"",
    summary:"Attacking my own FAQ chatbot with common prompt-injection tricks, then adding and testing defenses.",
    tools:["Python","Claude API","pytest"],
