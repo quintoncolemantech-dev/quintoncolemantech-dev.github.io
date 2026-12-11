@@ -324,17 +324,17 @@ jobs:
    process:"Ran Nmap against my own VM, used AI to help explain the results, hardened one service, then scanned again.",
    result:"A before-and-after report showing the exposed service closed.",
    verify:"Only machines I own, on an isolated network. The AI overstated one finding, and I show how I checked it."},
-  {cat:"Build", title:"REST API with authentication and tests", len:"2:00", video:"", repo:"",
-   summary:"A FastAPI service with login, role-based access and tests that prove users only reach what they should.",
-   tools:["FastAPI","pytest","GitHub Copilot"],
-   problem:"APIs often ship with an endpoint someone forgot to protect.",
-   process:"Let AI scaffold the endpoints, then wrote the authorization tests myself and fixed every failure.",
-   result:"All endpoints protected, with tests for each role.",
-   verify:"The AI left one admin endpoint unprotected. The authorization tests caught it on screen.",
-   code:`def test_regular_user_cannot_delete(client, user_token):
-    r = client.delete("/admin/users/7",
-                      headers={"Authorization": f"Bearer {user_token}"})
-    assert r.status_code == 403`},
+  {cat:"Build", title:"REST API with authentication and tests", len:"0:15", video:"demos/api-demo.gif", poster:"demos/api.png", repo:"https://github.com/quintoncolemantech-dev/rest-api-auth",
+   summary:"A FastAPI clinic-appointments service with JWT login and patient, staff and admin roles, plus a test that fails the build if any endpoint is left unprotected.",
+   tools:["FastAPI","pytest","JWT","GitHub Actions"],
+   problem:"APIs often ship with one endpoint someone forgot to protect, and reviewing by eye does not scale.",
+   process:"Built role checks into one reusable dependency, then wrote 13 tests, including one that reads the app's own route list and calls every protected endpoint without a token.",
+   result:"Patients see only their own appointments, only admins can delete users, and expired, tampered or alg-none tokens are rejected.",
+   verify:"To prove the tests work, the admin check was removed on purpose: 3 tests failed and caught it. With the check back, all 13 pass. All data is synthetic.",
+   code:`<span class="cm"># Fails the build if any new endpoint is left unprotected</span>
+@pytest.mark.parametrize("method,path", list(protected_routes()))
+def test_every_protected_route_requires_a_token(client, method, path):
+    assert client.request(method, path).status_code == 401`},
   {cat:"Data", title:"Public data analysis with Python and SQL", len:"2:00", video:"", repo:"",
    summary:"Cleaning and querying a public government dataset, with every total checked by hand.",
    tools:["Python","pandas","SQL"],
