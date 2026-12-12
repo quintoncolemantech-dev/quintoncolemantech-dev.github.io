@@ -139,7 +139,7 @@ footer{padding:36px 0;color:var(--muted);font-size:13px;text-align:center;border
   <div class="eyebrow">Portfolio</div>
   <h2>Demos</h2>
   <p class="sub">Each demo is a short screen recording plus a one-page case study: the problem, the tools, my process, the result, and what I verified by hand.</p>
-  <p class="note">New recordings are added every week. Boxes marked "To record" show the plan and the code; the video goes up as soon as it is recorded.</p>
+  <p class="note">All 12 demos have a recording and a public GitHub repo with passing tests. Every number shown comes from a real run.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
@@ -259,41 +259,41 @@ test('dashboard has no serious a11y violations', async ({ page }) => {
   const serious = results.violations.filter(v => ['serious','critical'].includes(v.impact));
   expect(serious).toEqual([]);
 });`},
-  {cat:"Security", title:"Log and alert triage with AI", len:"1:30", video:"",
-   summary:"Summarizing a noisy security log into a short incident timeline, with every claim traced back to a log line.",
-   tools:["Claude","Python","Kali Linux"],
-   problem:"Hundreds of log lines, one real incident hidden inside.",
-   process:"Parsed the logs with Python, asked the AI for a timeline with line references, then checked each reference.",
-   result:"A one-page incident summary an analyst can act on in minutes.",
-   verify:"Logs come from my own home lab. No real organization's data is used."},
-  {cat:"Automation", title:"Veteran claims document checklist", len:"2:00", video:"",
-   summary:"An AI-assisted checklist builder that helps a Veteran Service Officer track which evidence a claim still needs.",
-   tools:["Claude","Python"],
-   problem:"Claims stall when evidence is missing, and tracking it by hand is error-prone.",
-   process:"Designed the checklist logic myself and used AI to draft the code and plain-language explanations.",
-   result:"A simple tool that lists missing documents and next steps for each claim type.",
-   verify:"Demo uses a made-up veteran profile. Guidance is checked against official VA sources, and the tool does not give legal advice."},
-  {cat:"Build", title:"Building a business website with AI", len:"1:30", video:"",
-   summary:"Going from a plain-language brief to a fast, accessible, mobile-friendly website, and what I changed by hand.",
-   tools:["Claude","Figma","HTML/CSS/JS"],
-   problem:"A small business needed a professional site quickly and on a small budget.",
-   process:"Wrote the brief, generated a first draft with AI, then rewrote the copy and fixed layout and accessibility issues.",
-   result:"A live single-page site with motion, contact form and reduced-motion support.",
-   verify:"Every claim on the site is checked with the owner. No stock photos of real people are used without permission."},
-  {cat:"Testing", title:"Test-driven bug fix with AI pair programming", len:"2:00", video:"", repo:"",
-   summary:"Writing the failing test first, letting the AI propose a fix, then rejecting the parts that break other tests.",
-   tools:["Python","pytest","GitHub Copilot"],
-   problem:"A date-handling function returned the wrong deadline for some inputs.",
-   process:"Wrote a failing pytest case first, asked the AI for a fix, ran the full test suite, and kept only the change that passed everything.",
-   result:"Bug fixed, with regression tests that prove it stays fixed.",
-   verify:"The AI's first suggestion broke two other tests. The recording shows me catching that and rewriting the fix.",
+  {cat:"Security", title:"SSH log triage: brute force to incident timeline", len:"0:13", video:"demos/log-demo.gif", poster:"demos/log.png", repo:"https://github.com/quintoncolemantech-dev/log-triage", 
+   summary:"Turning 352 lines of SSH log into a 4-line incident timeline, with every claim traced back to a log line.", 
+   tools:["Python", "pytest", "Regex"], 
+   problem:"Hundreds of log lines, one real incident hidden inside: a password-guessing run, a successful login, then root commands.", 
+   process:"Parsed the log with Python, flagged IPs with 10 or more failures followed by a success, then followed that user's sudo commands.", 
+   result:"The report names 4 events with line numbers: 37 failed passwords, the break-in, a new user account and a script download.", 
+   verify:"A test checks that every cited line really says what the report claims. The log is synthetic, with documentation-range IPs."},
+  {cat:"Automation", title:"VA claims evidence checklist", len:"0:11", video:"demos/va-demo.gif", poster:"demos/va.png", repo:"https://github.com/quintoncolemantech-dev/va-claims-checklist", 
+   summary:"A checklist tool that shows a Veteran Service Officer which evidence each claim still needs.", 
+   tools:["Python", "pytest"], 
+   problem:"Claims stall when evidence is missing, and tracking it by hand is error-prone.", 
+   process:"Mapped four claim types to the VA forms and evidence they need, then built a command-line checker with tests.", 
+   result:"For a fictional veteran, it flags the missing medical link (nexus) for an initial claim and missing new evidence for a supplemental claim.", 
+   verify:"Form numbers were checked on VA.gov. The profile is fictional, and every report says it is not legal advice."},
+  {cat:"Build", title:"Accessible one-page business site", len:"0:18", video:"demos/site-demo.gif", poster:"demos/site.png", repo:"https://github.com/quintoncolemantech-dev/small-business-site", 
+   summary:"A fast, mobile-friendly site for a fictional mobile notary, checked with axe-core at three widths on every push.", 
+   tools:["HTML/CSS/JS", "axe-core", "Playwright", "GitHub Actions"], 
+   problem:"Small businesses need a professional site that works for everyone, on any screen.", 
+   process:"Built one HTML file with a skip link, labeled form, live error messages and reduced-motion support, then ran axe-core at desktop, 200% zoom and 320 px.", 
+   result:"The first check failed on 12 elements because a fade-in animation hid text. After the fix, all three widths pass.", 
+   verify:"A visual review also caught prices showing gray from a CSS bug. The business is fictional and its prices are examples."},
+  {cat:"Testing", title:"Test-driven bug fix", len:"0:11", video:"demos/tdd-demo.gif", poster:"demos/tdd.png", repo:"https://github.com/quintoncolemantech-dev/tdd-bugfix-demo", 
+   summary:"Writing the failing tests first, then fixing a deadline function that landed on weekends and holidays.", 
+   tools:["Python", "pytest", "GitHub Actions"], 
+   problem:"A deadline helper returned the wrong day when the next day was a weekend or a holiday.", 
+   process:"Wrote 6 tests first and ran them against the old code: 4 failed. Then changed the function to step forward until it reaches a business day.", 
+   result:"All 6 tests pass, and CI reruns them on every push so the bug cannot quietly return.", 
+   verify:"The failing run in the recording is the real output from the old code.", 
    code:`<span class="cm"># test written first (fails before the fix)</span>
-def test_deadline_skips_weekend():
+def test_saturday_rolls_to_monday():
     assert next_business_day(date(2026, 12, 12)) == date(2026, 12, 14)
 
 <span class="del">-    return d + timedelta(days=1)</span>
 <span class="add">+    d += timedelta(days=1)
-+    while d.weekday() >= 5:   # Saturday=5, Sunday=6
++    while not is_business_day(d, extra_holidays):
 +        d += timedelta(days=1)
 +    return d</span>`},
   {cat:"Security", title:"Secure CI/CD pipeline", len:"0:14", video:"demos/ci-demo.gif", poster:"demos/ci.png", repo:"https://github.com/quintoncolemantech-dev/secure-ci-pipeline",
@@ -313,20 +313,20 @@ jobs:
       - run: pytest -q
       - run: bandit -r src -ll    <span class="cm"># fail on medium+</span>
       - run: pip-audit -r requirements-dev.txt`},
-  {cat:"AI Security", title:"Prompt-injection defense for an AI chatbot", len:"2:00", video:"", repo:"",
-   summary:"Attacking my own FAQ chatbot with common prompt-injection tricks, then adding and testing defenses.",
-   tools:["Python","Claude API","pytest"],
-   problem:"Chatbots can be tricked into ignoring their rules or revealing hidden instructions.",
-   process:"Built a small bot over a fake FAQ, wrote attack prompts as test cases, added input checks and output filters, and reran the tests.",
-   result:"A repeatable test suite that shows which attacks the bot now resists.",
-   verify:"Tested only against my own bot. One defense the AI suggested still failed a test, and the video shows my fix."},
-  {cat:"Security", title:"Home-lab vulnerability scan and hardening", len:"2:00", video:"", repo:"",
-   summary:"Scanning a deliberately weak VM in my isolated home lab, explaining the findings, hardening a service and rescanning.",
-   tools:["Kali Linux","Nmap","Claude"],
-   problem:"Practice finding and fixing real weaknesses without touching anyone else's systems.",
-   process:"Ran Nmap against my own VM, used AI to help explain the results, hardened one service, then scanned again.",
-   result:"A before-and-after report showing the exposed service closed.",
-   verify:"Only machines I own, on an isolated network. The AI overstated one finding, and I show how I checked it."},
+  {cat:"AI Security", title:"Prompt-injection guard for a chatbot", len:"0:10", video:"demos/pi-demo.gif", poster:"demos/pi.png", repo:"https://github.com/quintoncolemantech-dev/prompt-injection-guard", 
+   summary:"Six prompt-injection attacks, proof that an unprotected bot leaks to all six, and a guard that blocks every one.", 
+   tools:["Python", "pytest", "Unicode", "base64"], 
+   problem:"Chatbots can be tricked into ignoring their rules or revealing hidden instructions.", 
+   process:"Wrote attacks as tests (direct, polite, role-play, zero-width, look-alike letters, base64), added input normalization and pattern checks, plus an output filter keyed to a canary string.", 
+   result:"17 tests pass: every attack is blocked, and normal questions are still answered.", 
+   verify:"The bot is a deliberately gullible stand-in so attacks are repeatable without a paid API. The README lists the limits."},
+  {cat:"Security", title:"Scan and harden: a self-contained lab", len:"0:18", video:"demos/scan-demo.gif", poster:"demos/scan.png", repo:"https://github.com/quintoncolemantech-dev/scan-and-harden-lab", 
+   summary:"Scanning two deliberately weak services with Nmap, hardening them, and scanning again.", 
+   tools:["Nmap", "Python", "curl", "pytest"], 
+   problem:"Practice finding and fixing real weaknesses without touching anyone else's systems.", 
+   process:"Ran Nmap and curl against an open admin console and a web server that listed every file, then fixed both and rescanned.", 
+   result:"The console port is closed to the network, the backup file returns 404, and the version banner is gone.", 
+   verify:"Only my own services, with fake files. Three tests check the result from an attacker's point of view."},
   {cat:"Build", title:"REST API with authentication and tests", len:"0:15", video:"demos/api-demo.gif", poster:"demos/api.png", repo:"https://github.com/quintoncolemantech-dev/rest-api-auth",
    summary:"A FastAPI clinic-appointments service with JWT login and patient, staff and admin roles, plus a test that fails the build if any endpoint is left unprotected.",
    tools:["FastAPI","pytest","JWT","GitHub Actions"],
@@ -338,13 +338,13 @@ jobs:
 @pytest.mark.parametrize("method,path", list(protected_routes()))
 def test_every_protected_route_requires_a_token(client, method, path):
     assert client.request(method, path).status_code == 401`},
-  {cat:"Data", title:"Public data analysis with Python and SQL", len:"2:00", video:"", repo:"",
-   summary:"Cleaning and querying a public government dataset, with every total checked by hand.",
-   tools:["Python","pandas","SQL"],
-   problem:"Raw public data is messy, and one bad query can give a confident but wrong answer.",
-   process:"Loaded and cleaned the data, asked AI for SQL queries, checked totals by hand, and charted two findings.",
-   result:"A short notebook with clear charts and a plain-language summary.",
-   verify:"The AI's first query double-counted rows. The video shows me catching and fixing it."},
+  {cat:"Data", title:"Public data analysis: CO2 at Mauna Loa", len:"0:14", video:"demos/co2-demo.gif", poster:"demos/co2.png", repo:"https://github.com/quintoncolemantech-dev/co2-data-analysis", 
+   summary:"Cleaning NOAA's monthly CO2 record and cross-checking every SQL result against pandas.", 
+   tools:["Python", "pandas", "SQL", "matplotlib"], 
+   problem:"Raw public data is messy, and one bad query can give a confident but wrong answer.", 
+   process:"Turned 585 placeholder values into blanks, dropped partial years, computed annual means in SQLite, and cross-checked them in pandas.", 
+   result:"CO2 rose from 315.98 ppm (1959) to 427.35 ppm (2025), and the growth rate nearly tripled from the 1960s to the 2010s.", 
+   verify:"The first cross-check failed: 4 years differed by 0.01 because SQLite and pandas round differently. Fixed by comparing before rounding."},
   {cat:"Security", title:"Scoring vulnerabilities with CVSS 3.1", len:"0:13", video:"demos/cvss-demo.gif", poster:"demos/cvss.png", repo:"https://github.com/quintoncolemantech-dev/cvss-vulnerability-scoring",
    summary:"Scoring real CVEs (Log4Shell, SQL injection, XSS) in the NIST CVSS 3.1 calculator, with AI as a second opinion.",
    tools:["NIST NVD calculator","Claude","CVSS 3.1"],
